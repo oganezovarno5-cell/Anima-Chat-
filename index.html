@@ -1,0 +1,98 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anima — Minimal Chat</title>
+  <meta name="description" content="Clean iOS-inspired Anima chat." />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div id="wm" aria-hidden="true">ANIMA</div>
+
+  <header class="header">
+    <div class="brand-wrap">
+      <div class="brand-bar">
+        <a class="back-btn" href="https://anima-is-your-soul.netlify.app/">← Back to Home</a>
+        <div class="brand-logo" id="brand">Anima</div>
+        <a href="#" class="reset-btn" id="reset">Reset</a>
+      </div>
+      <div class="brand-note">Mini version · Early access · Some features limited</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Talk to Anima</h1>
+    </section>
+
+    <section class="sheet" id="chat-sheet">
+      <div id="chat" class="chat">
+        <div class="bubble ai">Hey, I’m Anima. How are you feeling right now?</div>
+      </div>
+      <form id="form" class="input" autocomplete="off">
+        <div class="field">
+          <input id="msg" type="text" placeholder="Type a message…" required />
+        </div>
+        <button class="btn" id="sendBtn" type="submit">Send</button>
+      </form>
+    </section>
+
+    <section class="reviews">
+      <h2>What people say</h2>
+      <div class="muted">Light, kind, and actually helpful in everyday moments.</div>
+
+      <div class="reviews-grid" id="reviews-grid">
+        <article class="review-card">
+          <div class="stars">★★★★★</div>
+          <div class="review-text">I felt heard without pressure. The tiny steps made it easier to start moving again.</div>
+          <div class="review-author">— Sara</div>
+        </article>
+        <article class="review-card">
+          <div class="stars">★★★★☆</div>
+          <div class="review-text">Calming tone and practical tips. I like the short “reset” routine.</div>
+          <div class="review-author">— Daniel</div>
+        </article>
+        <article class="review-card">
+          <div class="stars">★★★★★</div>
+          <div class="review-text">Exactly the gentle nudge I needed at 2 AM. No judgment, just support.</div>
+          <div class="review-author">— Mila</div>
+        </article>
+        <article class="review-card">
+          <div class="stars">★★★★★</div>
+          <div class="review-text">Grounded and kind. The CBT-style prompts help me reframe unhelpful thoughts.</div>
+          <div class="review-author">— Alex</div>
+        </article>
+      </div>
+
+      <!-- Vercel не хранит формы автоматически. Эта форма просто ведёт на thanks.html.
+           Хотим реальное сохранение/почту — добавим позже через серверную функцию. -->
+      <form class="review-form" action="/thanks.html" method="GET">
+        <div class="row">
+          <input class="inputline" type="text" name="name" placeholder="Your name (optional)">
+          <input class="inputline" type="text" name="email" placeholder="Email (optional)">
+          <textarea class="inputline" name="message" placeholder="Your feedback…" required></textarea>
+        </div>
+        <div class="row">
+          <div class="rate" aria-label="Rating">
+            <input type="hidden" name="rating" id="rating" value="5">
+            <button type="button" class="star-btn active" data-v="1">★</button>
+            <button type="button" class="star-btn active" data-v="2">★</button>
+            <button type="button" class="star-btn active" data-v="3">★</button>
+            <button type="button" class="star-btn active" data-v="4">★</button>
+            <button type="button" class="star-btn active" data-v="5">★</button>
+          </div>
+          <button class="btn submit-btn" type="submit">Submit review</button>
+        </div>
+        <div class="muted" style="font-size:12px">We may feature your review on this page.</div>
+      </form>
+    </section>
+  </main>
+
+  <div class="footer">© <span id="year"></span> Anima</div>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="assets/script.js"></script>
+</body>
+</html>
